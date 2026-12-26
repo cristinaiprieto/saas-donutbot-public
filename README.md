@@ -1,6 +1,6 @@
 # saas-donutbot
 
-Puts people from a Slack channel into random groups of 3 or 4 every 2 weeks, starts a group chat for each group, and posts the list of groups in the channel (the app must be invited to it). It runs on GitHub Actions, so there is no server to manage.
+Puts people from a Slack channel into random groups of 3 or 4 every 2 weeks, starts a group chat for each group, and posts the list of groups in the channel (the app must be invited to it). Its automated with GitHub Actions, so there is no server to manage.
 
 ## Setup
 
