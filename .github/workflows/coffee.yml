@@ -1,0 +1,39 @@
+name: saas-donutbot
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"  # Mondays 9:00 Pacific; bot.py skips every other week
+      timezone: "America/Los_Angeles"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test only, send no messages
+        type: boolean
+        default: true
+
+permissions:
+  contents: write  # to save history.json
+
+concurrency: saas-donutbot  # one run at a time
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot.py
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ vars.SLACK_CHANNEL_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+      - name: Save group history
+        if: always()
+        run: |
+          [ -f history.json ] || exit 0
+          git add history.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save group history"
+          git pull --rebase
+          git push
